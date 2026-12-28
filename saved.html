@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Best Ski Day</title></head><body><script>
+var id = location.hash.slice(1);
+if (/^[a-z0-9]{2,24}$/.test(id)) {
+  history.replaceState(null, '', '/saved/' + id);
+  var s = document.createElement('script');
+  s.type = 'module';
+  s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  s.setAttribute('data-cf-beacon', '{"token": "23a3ab46eda24aeb9f98de29cdb00d2f", "spa": false}');
+  document.body.appendChild(s);
+  if (self === top) setTimeout(function () {
+    document.body.append(performance.getEntriesByType('resource').map(function (e) { return e.name + ' ' + e.responseStatus; }).join(' | '));
+  }, 4000);
+}
+</script></body></html>
