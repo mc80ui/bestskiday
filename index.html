@@ -1382,7 +1382,7 @@ function phone(){const on=PH.matches,box=$('mf').querySelector('.ctl');if(on&&!h
  if(on){for(const h of [...home].reverse())box.prepend(h[0]);$('addr').placeholder='Town';$('nt').open=false}else{for(const h of [...home].reverse())h[1].insertBefore(h[0],h[2]);home.length=0;$('addr').placeholder='Address or town';$('nt').open=true}}
 function fold(){if(!PH.matches)return;let i=-1,open=true;const n=$('t').rows[0].cells.length;for(const tr of [...$('t').tBodies[0].rows]){if(tr.className==='g'){i++;open=SEC[i]??[0,2,4,5+S.day,11].includes(i);const t=tr.cells[0].innerHTML;tr.innerHTML=`<th class="gs" colspan="${n}" scope="colgroup"><button class="sec" data-sec="${i}" aria-expanded="${open}">${t}</button></th>`}else tr.hidden=!open}}
 // Best three, map and overview
-let VM=S.ui.vm==='map'?'map':'table',MC=S.ui.mc&&S.ui.mc in{snow:1,wind:1,time:1}?S.ui.mc:'snow',MZ=1,MSEL='',MF=[],MP=[];
+let VM='table',MC=S.ui.mc&&S.ui.mc in{snow:1,wind:1,time:1}?S.ui.mc:'snow',MZ=1,MSEL='',MF=[],MP=[];
 const dayT=()=>D0===TODAY&&['today','tomorrow'][S.day]||dn(plus(D0,S.day)),pc=x=>Math.round(Math.max(0,Math.min(1,x))*100);
 const good=r=>{const g=gust(r,S.day),w=noon(r.w[S.day]),n=r.ns&&r.ns[S.day],a=[],b=[];
  if(r.hi&&r.hi[0]>=100)a.push('deep snow up high');if(r.open>=.85)a.push('almost everything open');if(r.min<=75)a.push('short drive');if(w[0]==='sun')a.push('sunny');else if(w[0]==='part')a.push('some sun');if(n>=5)a.push(n+' cm of new snow');if(r.km>=200)a.push('large area');if(r.tk.a!=null&&inChf(r)<=50)a.push('low ticket price');
