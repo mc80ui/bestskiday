@@ -53,6 +53,7 @@ if(b&&b.list.length)t=({en:'Where to ski, ',fr:'Où skier ',de:'Wo Ski fahren, '
 #shr{top:8px;right:calc(8px + 94px);width:36px;min-height:36px;height:36px;padding:0;display:grid;place-items:center}#shr svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#shr span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #lng{top:8px;right:6px;gap:0;height:36px;box-sizing:border-box;padding:2px}#lng button{min-width:28px;min-height:30px;padding:0 3px}
 .hero{background:#4b93d1}.hero::before{top:44px;height:calc(100% - 44px);-webkit-mask-image:linear-gradient(90deg,#0000 0,#000 var(--fd)),linear-gradient(#0000 0,#000 18px);mask-image:linear-gradient(90deg,#0000 0,#000 var(--fd)),linear-gradient(#0000 0,#000 18px);-webkit-mask-composite:source-in;mask-composite:intersect}}</style>
+<style>#mf .fgs{display:grid;gap:0;margin-top:6px}#mf .fg{border-top:1px solid var(--line);padding:0}#mf .fg>summary{font-size:16px;font-weight:600;min-height:46px}#mf .fg>summary::before{font-size:20px;width:14px}#mf .fg[open]{padding-bottom:14px}.fgn{margin-left:auto;min-width:24px;height:24px;padding:0 7px;box-sizing:border-box;border-radius:12px;background:var(--hot);color:light-dark(#fff,#1a0d05);font-size:14px;line-height:24px;text-align:center}.fgn:empty{display:none}#mf .fg fieldset{border:0;margin:0;padding:0;min-width:0}#mf .fg .fi{display:grid;gap:16px}#mf .fg .fi input[type=range]{width:100%}#mf .fg legend,#mf .fg label{font-weight:600;font-size:14px;padding:0 0 6px}#mf .fh{margin:8px 0 0;font-size:14px}#mf .fr{margin-top:12px}#mf>.ctl.one{display:block;margin-top:0}#mf #res{max-height:270px;overflow-y:auto;overscroll-behavior:contain;padding:2px}@media(min-width:700px){#mf .wd2{grid-column:1/-1}}@media(min-width:700px){#mf .fgs{grid-template-columns:1fr 1fr;gap:0 32px;align-items:start}#mf #q{max-width:420px}}</style>
 <style>
 input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot);cursor:pointer}output{font-weight:700}
 .ctl{display:grid;gap:18px 32px}.ctl fieldset{border:0;margin:0;padding:0}.ctl legend,.ctl label{font-weight:600;padding:0 0 6px;display:block}
@@ -71,16 +72,21 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--hot);cursor
 <section class="band"><div class="in"><div class="duo"><fieldset class="quick start"><legend>Start from</legend><div class="row" id="start"></div><div class="wh"><select id="stm" aria-label="Start from another city"><option value="">More cities</option><option value="bern">Bern</option><option value="biel">Biel/Bienne</option><option value="fribourg">Fribourg</option><option value="grenoble">Grenoble</option><option value="munich">Munich</option><option value="salzburg">Salzburg</option><option value="vienna">Vienna</option></select><form id="af" class="find"><label for="addr" class="vh">Or type an address or town</label><input type="text" id="addr" list="towns" autocomplete="off" placeholder="Address or town"><button type="submit">Set</button></form></div><datalist id="towns"></datalist><p id="amsg" role="status" class="soft"></p><div class="dr"><label for="max">Longest drive: <output id="maxo" for="max"></output></label><input type="range" id="max" min="30" max="300" step="5"></div></fieldset>
 <div class="quick tap"><fieldset class="fs"><legend>Country</legend><div class="row" id="ctry"></div></fieldset><fieldset class="fs"><legend>What matters most? <span class="lg">Choose any</span></legend><div class="row" id="quick"></div><p id="qn" class="soft"></p></fieldset></div><fieldset class="dayf"><legend>Which day?</legend><div class="row" id="days"></div></fieldset></div>
 <div class="ctl psf"><fieldset><legend>Ski pass or linked area <span class="lg">Choose any. You see resorts on any of them</span></legend><div class="row" id="pq"><select id="area" aria-label="Another linked ski area"></select></div></fieldset></div>
-<div class="ctl" style="display:block;margin-top:20px"><fieldset><legend>For children, and more. Choose any; resorts must have all you choose</legend><div class="row" id="feat"></div></fieldset></div>
-<details class="more" id="mf"><summary id="mfs">More filters</summary><div class="ctl">
-<div><label for="q">Find a resort</label><input type="search" id="q" placeholder="Name or area" autocomplete="off"></div>
-<fieldset><legend>Linked to other resorts?</legend><div class="row" id="link"></div></fieldset>
+<details class="more" id="mf"><summary id="mfs">Filters</summary>
+<div class="ctl one"><div><label for="q">Find a resort</label><input type="search" id="q" placeholder="Name or area" autocomplete="off"></div></div>
+<p class="soft fh">Tap a group to open it. Resorts must match all you choose.</p>
+<div class="fgs">
+<details class="fg"><summary><span>Families</span><span class="fgn" id="fn1"></span></summary><div class="row" id="feat"></div></details>
+<details class="fg"><summary><span>Slopes and food</span><span class="fgn" id="fn2"></span></summary><div class="fi"><div class="row" id="feat2"></div>
 <div><label for="km">Minimum piste length: <output id="kmo" for="km"></output></label><input type="range" id="km" min="0" max="300" step="10"></div>
+<fieldset><legend>How well known? Choose any</legend><div class="row" id="known"></div></fieldset></div></details>
+<details class="fg"><summary><span>Travel and village</span><span class="fgn" id="fn3"></span></summary><div class="row" id="feat3"></div></details>
+<details class="fg"><summary><span>Price and group</span><span class="fgn" id="fn4"></span></summary><div class="fi">
 <div><label for="top">Highest adult ticket: <output id="topo" for="top"></output></label><input type="range" id="top" min="40" max="120" step="5"></div>
-<fieldset><legend>Type of resort? Choose any, or none</legend><div class="row" id="known"></div></fieldset>
 <fieldset><legend>Your group</legend><div class="step row"><span id="gad"></span><button data-g="ad" data-s="-1" aria-label="Fewer adults">&minus;</button><button data-g="ad" data-s="1" aria-label="More adults">+</button></div><div class="step row" style="margin-top:8px"><span id="gch"></span><button data-g="ch" data-s="-1" aria-label="Fewer children">&minus;</button><button data-g="ch" data-s="1" aria-label="More children">+</button></div></fieldset>
-<fieldset><legend>Start again</legend><div class="row"><button data-reset="1">Reset all filters</button></div></fieldset>
-</div><details class="more"><summary>Hide single resorts</summary><div class="row" id="res"></div></details><fieldset class="cu"><legend>Show prices in</legend><div class="row" id="cur"></div></fieldset></details>
+<fieldset><legend>Show prices in</legend><div class="row" id="cur"></div></fieldset></div></details>
+<details class="fg wd2"><summary><span>Hide single resorts</span><span class="fgn" id="fn5"></span></summary><div class="row" id="res"></div></details>
+</div><div class="row fr"><button data-reset="1">Reset all filters</button></div></details>
 </div></section>
 <style>
 .cmp{padding-top:4px}.cmp h2{margin-bottom:4px}.scroll{overflow:auto;margin-top:14px;max-height:min(86vh,820px);overscroll-behavior:auto;border-bottom:1px solid var(--line)}
@@ -1226,6 +1232,7 @@ const PASS={magic:['Magic Pass',inMagic],alps:['AlpsPass Base',inAlps],alps3:['A
 // Sledge runs: resort and tourist office pages, read on 28 December 2026
 const LUGE={"tzoumaz": "Up to 10 km", "champex": "6.5 km", "grimentz": "About 5 km", "stluc": "About 4 km", "anzere": "3 km", "diablerets": "7.2 km, also Thursday evenings", "marecottes": "Up to 6.5 km", "jaun": "6 km", "robella": "5 km", "charmey": "4 km, some Saturday nights", "moleson": "4 km, Saturday evenings", "schwarzsee": "4 km, some evenings", "nendaz": "2.4 km, Siviez", "thyon": "1 km", "leukerbad": "1.5 km", "villars": "2 km", "gryon": "2 km", "berra": "1.4 km", "leysin": "Tobogganing Park, snow tubes", "saas": "4.9 km", "saasgrund": "6.9 km, lit", "aletsch": "10.9 km, Fiescheralp to Lax", "belalp": "7.3 km", "rosswald": "7.1 km", "lauchernalp": "6.1 km", "melchsee": "7.8 km", "first": "10.1 km and 15 km from Faulhorn", "jungfrau": "10.1 km and 15 km, Grindelwald", "spluegen": "7.1 km", "klewenalp": "5.5 km, Stockhütte to Emmetten", "andermatt": "4.8 km, Milez to Dieni", "davos": "Marked runs, some at night", "elm": "Marked run", "flumserberg": "Marked run", "adelboden": "Tschentenalp", "stecroix": "Small slope", "mosses": "Small slope", "paccots": "Small slope", "nax": "Small slope", "vercorin": "Small slope", "fouly": "Small slope", "crans": "Small slope", "chamonix": "1.3 km, on rails", "carroz": "850 m, on rails", "clusaz": "820 m, on rails", "megeve": "About 3 km, and one on rails", "bornand": "Sledge area", "combloux": "Sledge area", "chatel": "Sledge area", "houches": "Sledge area", "contamines": "Sledge area", "samoens": "Sledge area", "courchevel": "Marked run", "menuires": "Marked run", "plagne": "Marked run, Montchavin-Les Coches", "valtho": "Marked run", "valmorel": "Marked run", "albiez": "Marked run", "norma": "Marked run", "toussuire": "Marked run", "corbier": "Marked run", "karellis": "Marked run", "sorlin": "Marked run", "valfrejus": "Marked run", "valmeinier": "Marked run", "areches": "Marked run", "bellecombe": "Marked run", "aillons": "Marked run", "revard": "Marked run, La Féclaz", "saisies": "On rails", "longchamp": "On rails", "cenis": "On rails", "stmartin": "On rails"};
 const FEAT={...PASS,wide:['Wide slopes',r=>WIDE.includes(r.id)],up:['Upscale resort',r=>UP.includes(r.id)],fam:['Family label',r=>FAM.includes(r.id)],kid:["Children's snow area",r=>!!KID[r.id]],sled:['Sledge run',r=>!!LUGE[r.id]],free:['Little ones ski free',r=>!!r.tk.free],low:['Child ticket under CHF 40',r=>r.tk.c!=null&&toCur(r.tk,r.tk.c,'CHF')<40],car:['Car-free village',r=>CARFREE.includes(r.id)],train:['Reachable by train',r=>TRAIN.includes(r.id)],night:['Night skiing',r=>!!NIGHT[r.id]],high:['Skiing at 3000 m',r=>HIGH.includes(r.id)],park:['Free parking',r=>PK.some(p=>p[0]===r.id&&p[3]==='0')],food:['Good mountain food',r=>!!EAT[r.id]&&EAT[r.id][2][0]>=3]};
+const FG=[['fam','kid','sled','free','low'],['high','night','food'],['train','car','park']];
 const mates=r=>r.g?R.filter(q=>q.g===r.g&&q!==r).map(q=>q.n):[];
 // ECB reference rates, 24 December 2026, per euro
 const FX={CHF:.9249,EUR:1,USD:1.0695,NOK:10.664},toCur=(t,x,c)=>x/(t.cur==='€'?1:FX.CHF)*FX[c],inChf=r=>r.tk.a==null?NaN:toCur(r.tk,r.tk.a,'CHF');
@@ -1307,7 +1314,7 @@ for(const r of R)if(!r.tk.free)r.fe={CH:'~Under 6',FR:'~Under 5',IT:'~Under 8',A
 let S={...DEF};
 try{const o=JSON.parse(localStorage.getItem(KEY)),arr=(x,no)=>Array.isArray(x)?x:x&&x!==no?[x]:[];if(o&&o.day>0&&o.day<6){
  const old=o.v>=4?o:{day:o.day,km:o.km||0,off:['verbier','villars','avoriaz','flaine','chamonix'].concat(o.v>=2?['clusaz','leysin','rousses']:[],o.v>=3?['valtho','tignes','zermatt','saas']:[]).filter(x=>!(o.on||[]).includes(x))};
- S={...DEF,...old,v:10,q:'',hf:[],hs:DEF.hs,hb:[...DEF.hb],hl:DEF.hl,hp:DEF.hp,pri:arr(o.pri,'best').filter(k=>PRI[k]),known:arr(o.known,'all'),cc:arr(o.cc,'all'),max:o.v>=6?o.max:o.v===5?(o.max>=300?210:o.max):old.max&&old.max<210?old.max:300,view:old.view==='all'?'25':old.view||'5'};if(!S.o||!isFinite(S.o.lat)||!isFinite(S.o.lon))S.o=HOME;if(!(o.v>=10)){S.o=HOME;S.max=DEF.max;S.um=null}if(!(o.v>=7)){if(S.max>=210)S.max=DEF.max;S.hl=DEF.hl;S.hp=DEF.hp}
+ S={...DEF,...old,v:10,q:'',link:'all',hf:[],hs:DEF.hs,hb:[...DEF.hb],hl:DEF.hl,hp:DEF.hp,pri:arr(o.pri,'best').filter(k=>PRI[k]),known:arr(o.known,'all'),cc:arr(o.cc,'all'),max:o.v>=6?o.max:o.v===5?(o.max>=300?210:o.max):old.max&&old.max<210?old.max:300,view:old.view==='all'?'25':old.view||'5'};if(!S.o||!isFinite(S.o.lat)||!isFinite(S.o.lon))S.o=HOME;if(!(o.v>=10)){S.o=HOME;S.max=DEF.max;S.um=null}if(!(o.v>=7)){if(S.max>=210)S.max=DEF.max;S.hl=DEF.hl;S.hp=DEF.hp}
   // Older visits kept priorities and one-tap choices apart. They are one list now
   if(!(o.v>=8)){const m={snow:'deep',open:'open',sun:'sun',near:'near',price:'cheap'};S.qk=[...new Set([...(o.qk||[]).filter(k=>QK[k]),...S.pri.map(p=>m[p]).filter(Boolean),...S.feat.filter(f=>PF.includes(f))])];S.pri=S.qk.flatMap(k=>QK[k][1].pri||[]);S.feat=[...new Set([...S.feat,...S.qk.flatMap(k=>QK[k][1].feat||[])])];const w=Math.max(0,...S.qk.map(k=>QK[k][1].km||0));if(w>S.km||S.km===30&&!w)S.km=w}
   if(!S.ui||typeof S.ui!=='object')S.ui={};S.fav=arr(S.fav).filter(i=>R.some(r=>r.id===i))}}catch(e){}
@@ -1378,7 +1385,7 @@ const dtp=()=>{const r=R.find(x=>x.id===(S.eat||$('eat').value))||D0R;if(!r)retu
 const tabs=()=>{const q=dtp();$('dt').innerHTML=DTN.map(([k,t])=>`<button data-dt="${k}" aria-pressed="${DT===k}"><svg viewBox="0 0 24 24" aria-hidden="true">${DTI[k]}</svg><span>${t}</span><small>${q[k]||''}</small></button>`).join('');document.querySelectorAll('[data-panel]').forEach(p=>p.hidden=p.dataset.panel!==DT);const n=DTN[(DTN.findIndex(x=>x[0]===DT)+1)%5];$('dnx').dataset.dt=n[0];$('dnx').innerHTML=`<span>Next: ${n[1]}</span><span aria-hidden="true">→</span>`};
 const PH=matchMedia('(max-width:699px)'),SEC={...(S.ui.sec||{})},home=[];let allList=false,LM='match';
 // Phones: day and quick picks stay on top, every other choice moves into one Filters box, table sections fold
-function phone(){const on=PH.matches,box=$('mf').querySelector('.ctl');if(on&&!home.length)for(const id of['feat']){const f=$(id).closest('fieldset');home.push([f,f.parentNode,f.nextSibling])}
+function phone(){const on=PH.matches,box=$('mf').querySelector('.ctl');if(on&&!home.length)for(const id of[]){const f=$(id).closest('fieldset');home.push([f,f.parentNode,f.nextSibling])}
  if(on){for(const h of [...home].reverse())box.prepend(h[0]);$('addr').placeholder='Town';$('nt').open=false}else{for(const h of [...home].reverse())h[1].insertBefore(h[0],h[2]);home.length=0;$('addr').placeholder='Address or town';$('nt').open=true}}
 function fold(){if(!PH.matches)return;let i=-1,open=true;const n=$('t').rows[0].cells.length;for(const tr of [...$('t').tBodies[0].rows]){if(tr.className==='g'){i++;open=SEC[i]??[0,2,4,5+S.day,11].includes(i);const t=tr.cells[0].innerHTML;tr.innerHTML=`<th class="gs" colspan="${n}" scope="colgroup"><button class="sec" data-sec="${i}" aria-expanded="${open}">${t}</button></th>`}else tr.hidden=!open}}
 // Best three, map and overview
@@ -1491,14 +1498,14 @@ function draw(){if(S.um!=null&&!S.area&&!PASS[S.view]&&!S.feat.some(f=>PASS[f]))
  $('qn').textContent=Object.keys(QK).some(qon)?'':'None chosen: best overall mix.';
  $('ctry').innerHTML=Object.keys(CN).map(c=>`<button data-cc="${c}" aria-label="${CN[c]}" aria-pressed="${S.cc.includes(c)}">${flag(c)}<span class="lg">${CN[c]}</span></button>`).join('');
  $('cur').innerHTML=Object.keys(FX).map(c=>btn('cur',c,c)).join('');
- $('feat').innerHTML=`<button data-feat="" aria-pressed="${!S.feat.some(f=>!PF.includes(f))}">Any</button>`+Object.entries(FEAT).filter(([k])=>!PF.includes(k)).map(([k,f])=>btn('feat',k,`${f[0]} (${R.filter(f[1]).length})`)).join('');
- $('known').innerHTML=[['','None'],['high','High'],['mid','Middle'],['loc','Small, local']].map(([k,t])=>btn('known',k,t)).join('');
- $('link').innerHTML=[['all','All'],['yes','Linked'],['no','Stand-alone']].map(([k,t])=>btn('link',k,t)).join('');
+ for(const[i,L]of[['feat',FG[0]],['feat2',FG[1]],['feat3',FG[2]]])$(i).innerHTML=L.map(k=>btn('feat',k,`${FEAT[k][0]} (${R.filter(FEAT[k][1]).length})`)).join('');
+ $('known').innerHTML=[['','Any'],['high','Famous'],['mid','Well known'],['loc','Small, local']].map(([k,t])=>btn('known',k,t)).join('');
+ 
  $('area').value=S.area;$('max').value=S.max;$('maxo').textContent=S.max>=300?'any':drive(S.max);$('km').value=S.km;$('kmo').textContent=S.km?S.km+' km':'any';
  $('top').value=S.top;$('topo').textContent=S.top>=120?'any':sym[S.cur]+Math.round(S.top/FX.CHF*FX[S.cur]).toLocaleString('en');
  $('gad').textContent=`${S.ad} adult${S.ad===1?'':'s'}`;$('gch').textContent=`${S.ch} ${S.ch===1?'child':'children'}`;
  const act=[S.feat.filter(f=>!PF.includes(f)).length,S.known.length,S.link!=='all',S.area,S.max!==DEF.max,S.km,S.top<120,S.q,S.off.length].filter(Boolean).length;
- {const n=act;$('mfs').textContent=`${PH.matches?'Filters':'More filters'}${n?` (${n} active)`:''}`}
+ {const n=act,fc=g=>S.feat.filter(f=>FG[g].includes(f)).length;[fc(0),fc(1)+S.known.length+(S.km>0),fc(2),+(S.top<120),S.off.length].forEach((c,i)=>$('fn'+(i+1)).textContent=c||'');$('mfs').textContent=`${'Filters'}${n?` (${n} active)`:''}`}
  $('count').textContent=raised+(S.view==='fav'?`Your ${L.length===1?'saved resort':L.length+' saved resorts'}, best first. Filters do not hide them.`:PASS[S.view]?`${PASS[S.view][0]}: ${L.length} resort${L.length===1?' matches':'s match'} your filters, best first. ${L.length>2?'Swipe sideways to see more.':''}`:!F.length?'No resort matches these filters.':`${F.length} of ${R.length} resorts match, best first. ${L.length>2?'Swipe sideways to see more.':''}`);raised='';
  $('more').innerHTML=[['5','Best 5'],['10','Best 10'],['25','Best 25']].map(([k,t])=>btn('view',k,t)).join('')+Object.entries(PASS).map(([k,x])=>{const n=F.filter(x[1]).length;return n||F0.some(x[1])?btn('view',k,x[0]+(n?` (${n})`:'')):''}).join('')+(FV.length?btn('view','fav',`★ Favourites (${FV.length})`):'')+`<button data-pick="1">${FV.length?'+ Add':'☆ Choose favourites'}</button>`+(()=>{if(S.max>=300)return'';const m=Math.min(300,S.max+60),n=F0.filter(r=>!near(r)&&(m>=300||r.min<=m)).length;return n?`<button data-far="${m}">+ ${n} ${m>=300?'further away':'up to '+drive(m)+' away'}</button>`:''})()+(F.length?'':'<button data-reset="1">Reset filters</button>');
  pickList(L);
@@ -2286,6 +2293,15 @@ Shuttle to the village|Navette vers le village|Shuttle ins Dorf
 Six-day outlook|Prévisions sur six jours|Sechs-Tage-Ausblick
 Ski pass or linked area|Abonnement ou domaine relié|Skipass oder verbundenes Gebiet
 Special passes|Abonnements spéciaux|Spezielle Skipässe
+Families|Familles|Familien
+Famous|Très connue|Berühmt
+Well known|Connue|Bekannt
+How well known? Choose any|Notoriété ? Plusieurs choix|Wie bekannt? Mehrere möglich
+Slopes and food|Pistes et repas|Pisten und Essen
+Travel and village|Accès et village|Anreise und Dorf
+Price and group|Prix et groupe|Preis und Gruppe
+Tap a group to open it|Touchez un groupe pour l'ouvrir|Gruppe antippen zum Öffnen
+Resorts must match all you choose|Les stations doivent remplir tous vos choix|Orte müssen alle Ihre Wünsche erfüllen
 You see resorts on any of them|Vous voyez les stations de l'un ou de l'autre|Angezeigt werden Orte aus allen gewählten
 Ski school|École de ski|Skischule
 Ski school children's area|Espace enfants de l'école de ski|Kindergelände der Skischule
